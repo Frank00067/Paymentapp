@@ -57,3 +57,8 @@ For demo mode, the app will still save payments to Firestore if the backend URL 
 - Update Firebase project settings before running.
 - The current code includes Stripe UI integration and a fallback demo path.
 - For production, use a secure backend to create Stripe PaymentIntents.
+
+## Continuous build
+
+A GitHub Actions workflow is configured to build the release APK automatically on every push to `main`.
+The generated APK artifact is uploaded to the workflow run, so you can download it from GitHub Actions without building locally.
