@@ -62,3 +62,21 @@ For demo mode, the app will still save payments to Firestore if the backend URL 
 
 A GitHub Actions workflow is configured to build the release APK automatically on every push to `main`.
 The generated APK artifact is uploaded to the workflow run, so you can download it from GitHub Actions without building locally.
+
+## Google Play automatic deployment
+
+A second GitHub Actions workflow is also configured to build an Android App Bundle and upload it to Google Play on every push to `main`.
+
+### Required setup
+
+1. Update your Android application ID:
+   - `android/app/build.gradle.kts`
+   - Replace `applicationId = "com.example.payment_app"` with your Play Store package name.
+
+2. Create a Google Play service account with access to your app and download the JSON key.
+
+3. Add the JSON contents as a GitHub secret named `GOOGLE_PLAY_SERVICE_ACCOUNT_JSON` in your repository settings.
+
+4. Ensure your Play Console app exists with the same package name.
+
+The deploy workflow uploads the built bundle to the `internal` track.
